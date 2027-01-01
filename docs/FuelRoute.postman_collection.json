@@ -1,0 +1,259 @@
+{
+  "info": {
+    "name": "FuelRoute · Django API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Dallas to Chicago",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/route/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Dallas, TX\",\n  \"finish\": \"Chicago, IL\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Map and route geometry\", () => {pm.expect(d.map_url).to.be.a(\"string\"); pm.expect(d.geometry.type).to.eql(\"LineString\");});",
+              "pm.test(\"Receipts agree with total\", () => pm.expect(d.stops.reduce((sum,s) => sum+s.cost_usd,0)).to.be.closeTo(d.total_cost_usd,0.001));",
+              "pm.test(\"Fuel balance\", () => pm.expect(d.initial_gallons+d.purchased_gallons-d.consumed_gallons).to.be.closeTo(d.remaining_gallons,0.001));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · Under 500 miles",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/route/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Dallas, TX\",\n  \"finish\": \"Austin, TX\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Map and route geometry\", () => {pm.expect(d.map_url).to.be.a(\"string\"); pm.expect(d.geometry.type).to.eql(\"LineString\");});",
+              "pm.test(\"Receipts agree with total\", () => pm.expect(d.stops.reduce((sum,s) => sum+s.cost_usd,0)).to.be.closeTo(d.total_cost_usd,0.001));",
+              "pm.test(\"Fuel balance\", () => pm.expect(d.initial_gallons+d.purchased_gallons-d.consumed_gallons).to.be.closeTo(d.remaining_gallons,0.001));",
+              "pm.test(\"No refill needed\",()=>pm.expect(d.stops).to.have.lengthOf(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Coast to coast",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/route/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Map and route geometry\", () => {pm.expect(d.map_url).to.be.a(\"string\"); pm.expect(d.geometry.type).to.eql(\"LineString\");});",
+              "pm.test(\"Receipts agree with total\", () => pm.expect(d.stops.reduce((sum,s) => sum+s.cost_usd,0)).to.be.closeTo(d.total_cost_usd,0.001));",
+              "pm.test(\"Fuel balance\", () => pm.expect(d.initial_gallons+d.purchased_gallons-d.consumed_gallons).to.be.closeTo(d.remaining_gallons,0.001));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Coordinates",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/route/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": {\n    \"lat\": 32.78,\n    \"lon\": -96.8\n  },\n  \"finish\": {\n    \"lat\": 41.88,\n    \"lon\": -87.63\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Map and route geometry\", () => {pm.expect(d.map_url).to.be.a(\"string\"); pm.expect(d.geometry.type).to.eql(\"LineString\");});",
+              "pm.test(\"Receipts agree with total\", () => pm.expect(d.stops.reduce((sum,s) => sum+s.cost_usd,0)).to.be.closeTo(d.total_cost_usd,0.001));",
+              "pm.test(\"Fuel balance\", () => pm.expect(d.initial_gallons+d.purchased_gallons-d.consumed_gallons).to.be.closeTo(d.remaining_gallons,0.001));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Non-US location",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/route/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Toronto, ON\",\n  \"finish\": \"Chicago, IL\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(400));",
+              "const d = pm.response.json();",
+              "pm.test(\"Invalid US location\",()=>pm.expect(d.error).to.eql(\"invalid_location\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 · Recorded route",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/example/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Map and route geometry\", () => {pm.expect(d.map_url).to.be.a(\"string\"); pm.expect(d.geometry.type).to.eql(\"LineString\");});",
+              "pm.test(\"Receipts agree with total\", () => pm.expect(d.stops.reduce((sum,s) => sum+s.cost_usd,0)).to.be.closeTo(d.total_cost_usd,0.001));",
+              "pm.test(\"Fuel balance\", () => pm.expect(d.initial_gallons+d.purchased_gallons-d.consumed_gallons).to.be.closeTo(d.remaining_gallons,0.001));",
+              "pm.test(\"Recorded result\",()=>pm.expect(d.total_cost_usd).to.eql(133.70));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 · Dallas to Chicago (up to two stops)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/route/two-stops/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Dallas, TX\",\n  \"finish\": \"Chicago, IL\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Map and route geometry\", () => {pm.expect(d.map_url).to.be.a(\"string\"); pm.expect(d.geometry.type).to.eql(\"LineString\");});",
+              "pm.test(\"Receipts agree with total\", () => pm.expect(d.stops.reduce((sum,s) => sum+s.cost_usd,0)).to.be.closeTo(d.total_cost_usd,0.001));",
+              "pm.test(\"Fuel balance\", () => pm.expect(d.initial_gallons+d.purchased_gallons-d.consumed_gallons).to.be.closeTo(d.remaining_gallons,0.001));",
+              "pm.test(\"At most two fuel stops\", () => pm.expect(d.stops.length).to.be.at.most(2));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

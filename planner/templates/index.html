@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FuelRoute · Trip planner</title>
+    <link rel="stylesheet" href="/static/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/vendor/leaflet.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#fbbc51" />
+          <path d="M8 28 14 8h8l6 20h-8l-1-7h-2l-1 7z" fill="#153c38" />
+          <path d="M18 10v3m0 2v3" stroke="#fbbc51" stroke-width="1.6" /></svg
+        >FuelRoute
+      </div>
+      <span class="eyebrow">US TRIP PLANNER</span>
+      <a id="api" href="/api/example/" target="_blank" rel="noopener"
+        >View JSON ↗</a
+      >
+    </header>
+    <main>
+      <aside>
+        <section class="search">
+          <form>
+            <div class="fields">
+              <label
+                >From<input
+                  id="start"
+                  value="Dallas, TX"
+                  required
+                  maxlength="100"
+                  aria-label="Start"
+                  spellcheck="false"
+              /></label>
+              <button type="button" id="swap" aria-label="Swap start and finish">
+                ⇅
+              </button>
+              <label
+                >To<input
+                  id="finish"
+                  value="Chicago, IL"
+                  required
+                  maxlength="100"
+                  aria-label="Finish"
+                  spellcheck="false"
+              /></label>
+            </div>
+            <button id="plan" type="submit">Plan route &nbsp; →</button>
+          </form>
+          <div class="help">
+            Use city and state or ZIP code
+            <button id="demo" type="button">Load example</button>
+          </div>
+        </section>
+        <div id="status" role="status" hidden></div>
+        <div id="results" hidden>
+          <section class="summary">
+            <div class="caption">Fuel cost <span id="source"></span></div>
+            <div id="amount"></div>
+            <div class="metrics">
+              <div><b id="miles"></b>Distance</div>
+              <div><b id="fuel"></b>Fuel bought</div>
+              <div><b id="count"></b>Fuel stops</div>
+            </div>
+          </section>
+          <section class="list">
+            <h2>Where to stop</h2>
+            <div id="stops"></div>
+          </section>
+          <footer>
+            You start with 50 gallons. At 10 mpg, that covers 500 miles.
+            The total only includes fuel you buy on the way. Pins show
+            approximate stops. Extra driving to reach pumps is excluded.
+          </footer>
+        </div>
+      </aside>
+      <div id="map" aria-label="Route and recommended fuel stops">
+        <button id="fit" type="button">⛶ &nbsp; Fit route</button>
+      </div>
+    </main>
+  </body>
+</html>
